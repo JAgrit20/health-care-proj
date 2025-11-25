@@ -1,13 +1,5 @@
 import React, { useState } from 'react';
-import { 
-  Heart, 
-  Clock, 
-  TrendingUp, 
-  BookOpen, 
-  Users, 
-  Menu,
-  X
-} from 'lucide-react';
+import { Heart, TrendingUp, BookOpen, Users, Menu, X } from 'lucide-react';
 import Logger from './components/Logger';
 import Analytics from './components/Analytics';
 import Resources from './components/Resources';
@@ -24,20 +16,14 @@ function App() {
     { id: 'support', name: 'Peer Support', icon: Users },
   ];
 
-  const renderContent = () => {
-    switch (activeTab) {
-      case 'logger':
-        return <Logger />;
-      case 'analytics':
-        return <Analytics />;
-      case 'resources':
-        return <Resources />;
-      case 'support':
-        return <PeerSupport />;
-      default:
-        return <Logger />;
-    }
+  const components = {
+    logger: Logger,
+    analytics: Analytics,
+    resources: Resources,
+    support: PeerSupport,
   };
+
+  const ActiveComponent = components[activeTab] || Logger;
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
@@ -113,7 +99,7 @@ function App() {
 
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {renderContent()}
+        <ActiveComponent />
       </main>
 
      
