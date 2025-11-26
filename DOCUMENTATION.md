@@ -1,5 +1,11 @@
 # MindCare - Mental Health Tracker
 
+## To install dependencies
+
+```npm install```
+## To Run
+```npm run dev```
+
 ### Architecture Overview
 **3-tier architecture**:
 
